@@ -27,7 +27,14 @@ import { Droplets, MapPin, Wind, Thermometer, Sun } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 
-const cropTypes = ["Wheat", "Corn", "Soybeans", "Rice", "Cotton"];
+const cropTypes = [
+    "Wheat", "Corn", "Soybeans", "Rice", "Cotton", "Barley", "Oats", "Rye", 
+    "Sorghum", "Millet", "Potatoes", "Sweet Potatoes", "Tomatoes", "Onions", 
+    "Garlic", "Lettuce", "Cabbage", "Broccoli", "Cauliflower", "Carrots", 
+    "Cucumbers", "Peppers", "Apples", "Bananas", "Oranges", "Grapes", 
+    "Strawberries", "Blueberries", "Sugarcane", "Sugar Beets", "Canola", 
+    "Sunflower", "Peanuts", "Almonds", "Coffee", "Tea", "Cocoa"
+];
 
 const mockWeatherData = {
   temperature: "28°C",
