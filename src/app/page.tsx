@@ -8,6 +8,7 @@ import {
   TestTube2,
   Tractor,
   Home,
+  Settings,
 } from 'lucide-react';
 import type { Metadata } from 'next';
 
@@ -51,6 +52,12 @@ const features = [
     description: 'Forecast crop prices to maximize profits.',
     href: '/market-prediction',
     icon: <LineChart className="h-8 w-8" />,
+  },
+  {
+    title: 'Settings',
+    description: 'Customize your application preferences.',
+    href: '/settings',
+    icon: <Settings className="h-8 w-8" />,
   },
 ];
 

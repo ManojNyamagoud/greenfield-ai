@@ -18,6 +18,7 @@ import {
   DollarSign,
   LineChart,
   Tractor,
+  Settings,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -38,6 +39,7 @@ const menuItems = [
     label: "Market Prediction",
     icon: LineChart,
   },
+  { href: "/settings", label: "Settings", icon: Settings },
 ];
 
 export default function AppSidebar() {

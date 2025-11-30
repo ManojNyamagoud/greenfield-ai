@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { summarizeFarmExpenses } from "@/ai/flows/summarize-farm-expenses";
 import type { SummarizeFarmExpensesOutput } from "@/ai/flows/summarize-farm-expenses";
 import CostChart from "@/components/feature-specific/cost-chart";
@@ -59,12 +59,44 @@ const initialExpenses: Expense[] = [
 
 const expenseCategories = ["Seeds", "Fertilizer", "Machinery", "Labor", "Pesticides", "Utilities", "Other"];
 
+// A selection of common currencies. A real-world app might fetch this from an API.
+const currencies = [
+    { code: 'USD', symbol: '$', name: 'US Dollar' },
+    { code: 'EUR', symbol: '€', name: 'Euro' },
+    { code: 'JPY', symbol: '¥', name: 'Japanese Yen' },
+    { code: 'GBP', symbol: '£', name: 'British Pound' },
+    { code: 'AUD', symbol: 'A$', name: 'Australian Dollar' },
+    { code: 'CAD', symbol: 'C$', name: 'Canadian Dollar' },
+    { code: 'CHF', symbol: 'CHF', name: 'Swiss Franc' },
+    { code: 'CNY', symbol: '¥', name: 'Chinese Yuan' },
+    { code: 'INR', symbol: '₹', name: 'Indian Rupee' },
+    { code: 'BRL', symbol: 'R$', name: 'Brazilian Real' },
+    { code: 'RUB', symbol: '₽', name: 'Russian Ruble' },
+    { code: 'ZAR', symbol: 'R', name: 'South African Rand' },
+];
+
 export default function CostTrackingPage() {
   const [expenses, setExpenses] = useState<Expense[]>(initialExpenses);
   const [summary, setSummary] = useState<SummarizeFarmExpensesOutput | null>(null);
   const [loadingSummary, setLoadingSummary] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [currencySymbol, setCurrencySymbol] = useState("$");
   const { toast } = useToast();
+
+  useEffect(() => {
+    const updateCurrency = () => {
+        const storedCurrencyCode = localStorage.getItem("currency") || "USD";
+        const currency = currencies.find(c => c.code === storedCurrencyCode);
+        setCurrencySymbol(currency ? currency.symbol : "$");
+    };
+
+    updateCurrency();
+
+    window.addEventListener("storage", updateCurrency);
+    return () => {
+        window.removeEventListener("storage", updateCurrency);
+    }
+  }, []);
 
   const handleAddExpense = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -85,7 +117,7 @@ export default function CostTrackingPage() {
     };
 
     setExpenses((prev) => [...prev, newExpense]);
-    toast({ title: "Expense Added", description: `${category} expense of $${amount} has been added.` });
+    toast({ title: "Expense Added", description: `${category} expense of ${currencySymbol}${amount} has been added.` });
     setIsDialogOpen(false);
   };
   
@@ -93,7 +125,7 @@ export default function CostTrackingPage() {
     setLoadingSummary(true);
     setSummary(null);
     try {
-      const expensesData = expenses.map(e => `${e.category}: $${e.amount}`).join(', ');
+      const expensesData = expenses.map(e => `${e.category}: ${currencySymbol}${e.amount}`).join(', ');
       const result = await summarizeFarmExpenses({ expensesData });
       setSummary(result);
     } catch (error) {
@@ -146,7 +178,7 @@ export default function CostTrackingPage() {
                       </Select>
                     </div>
                     <div className="grid grid-cols-4 items-center gap-4">
-                      <Label htmlFor="amount" className="text-right">Amount ($)</Label>
+                      <Label htmlFor="amount" className="text-right">Amount ({currencySymbol})</Label>
                       <Input id="amount" name="amount" type="number" step="0.01" className="col-span-3" />
                     </div>
                   </div>
@@ -161,7 +193,7 @@ export default function CostTrackingPage() {
             </Dialog>
           </CardHeader>
           <CardContent>
-            <CostChart data={expenses} />
+            <CostChart data={expenses} currencySymbol={currencySymbol} />
           </CardContent>
         </Card>
 
@@ -214,13 +246,13 @@ export default function CostTrackingPage() {
                   <TableCell className="font-medium">{expense.category}</TableCell>
                   <TableCell>{expense.date}</TableCell>
                   <TableCell className="text-right">
-                    ${expense.amount.toFixed(2)}
+                    {currencySymbol}{expense.amount.toFixed(2)}
                   </TableCell>
                 </TableRow>
               ))}
               <TableRow className="bg-muted/80 font-bold hover:bg-muted/80">
                   <TableCell colSpan={2}>Total</TableCell>
-                  <TableCell className="text-right">${totalExpenses.toFixed(2)}</TableCell>
+                  <TableCell className="text-right">{currencySymbol}{totalExpenses.toFixed(2)}</TableCell>
               </TableRow>
             </TableBody>
           </Table>

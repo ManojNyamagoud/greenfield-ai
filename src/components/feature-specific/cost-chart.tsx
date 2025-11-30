@@ -21,9 +21,10 @@ type Expense = {
 
 interface CostChartProps {
   data: Expense[];
+  currencySymbol: string;
 }
 
-export default function CostChart({ data }: CostChartProps) {
+export default function CostChart({ data, currencySymbol }: CostChartProps) {
   const aggregatedData = data.reduce((acc, expense) => {
     const existing = acc.find((item) => item.name === expense.category);
     if (existing) {
@@ -50,14 +51,16 @@ export default function CostChart({ data }: CostChartProps) {
             <CartesianGrid strokeDasharray="3 3" vertical={false} />
             <XAxis dataKey="name" tickLine={false} axisLine={false} tickMargin={8} />
             <YAxis
-              tickFormatter={(value) => `$${value}`}
+              tickFormatter={(value) => `${currencySymbol}${value}`}
               tickLine={false}
               axisLine={false}
               tickMargin={8}
             />
             <Tooltip
               cursor={{ fill: "hsl(var(--accent) / 0.2)" }}
-              content={<ChartTooltipContent indicator="dot" />}
+              content={<ChartTooltipContent indicator="dot" formatter={(value, name, props) => {
+                  return `${currencySymbol}${props.payload.total.toFixed(2)}`
+              }} />}
             />
             <Bar dataKey="total" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
           </BarChart>
