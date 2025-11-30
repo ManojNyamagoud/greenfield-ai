@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user-avatar",
+      "description": "Avatar for the user dropdown menu",
+      "imageUrl": "https://images.unsplash.com/photo-1710974481447-fb001ad9ad5a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBmYWNlfGVufDB8fHx8MTc2NDQwODk1OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person face"
+    },
+    {
+      "id": "hero-background",
+      "description": "A scenic farm landscape",
+      "imageUrl": "https://images.unsplash.com/photo-1616911821230-b7ca42658b64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmYXJtJTIwbGFuZHNjYXBlfGVufDB8fHx8MTc2NDM5NzMyNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farm landscape"
+    },
+    {
+      "id": "crop-disease-placeholder",
+      "description": "Placeholder image for crop disease detection",
+      "imageUrl": "https://images.unsplash.com/photo-1590951013162-549fe02568fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGxhbnQlMjBsZWFmfGVufDB8fHx8MTc2NDQxMjI2NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "plant leaf"
+    },
+    {
+      "id": "soil-analysis-placeholder",
+      "description": "Placeholder image for soil analysis",
+      "imageUrl": "https://images.unsplash.com/photo-1507079949247-ba03860136bb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzb2lsJTIwaGFuZHxlbnwwfHx8fDE3NjQ0ODYxMTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "soil hand"
+    }
+  ]
 }
