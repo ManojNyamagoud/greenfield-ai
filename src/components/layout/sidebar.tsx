@@ -20,12 +20,14 @@ import {
   Tractor,
   Settings,
   Mic,
+  MessageSquare,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const menuItems = [
   { href: "/", label: "Dashboard", icon: Home },
+  { href: "/community", label: "Community", icon: MessageSquare },
   { href: "/crop-disease", label: "Crop Disease", icon: Leaf },
   { href: "/soil-analysis", label: "Soil Analysis", icon: TestTube2 },
   {
@@ -66,7 +68,7 @@ export default function AppSidebar() {
             <SidebarMenuItem key={href}>
               <SidebarMenuButton
                 asChild
-                isActive={pathname === href}
+                isActive={pathname.startsWith(href) && href !== "/"}
                 tooltip={{ children: label, side: "right", align: "start" }}
               >
                 <Link href={href}>
