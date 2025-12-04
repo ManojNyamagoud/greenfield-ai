@@ -19,6 +19,7 @@ import {
   LineChart,
   Tractor,
   Settings,
+  Mic,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -39,6 +40,7 @@ const menuItems = [
     label: "Market Prediction",
     icon: LineChart,
   },
+  { href: "/voice-assistant", label: "Voice Assistant", icon: Mic },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 
