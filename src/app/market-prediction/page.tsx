@@ -15,27 +15,43 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowRight, LineChart, Sparkles, TrendingUp } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const mockCurrentPrices: Record<string, string> = {
-    "Wheat": "$250 / ton",
-    "Corn": "$180 / ton",
-    "Soybeans": "$550 / ton",
-    "Rice": "$400 / ton",
-    "Cotton": "$0.85 / lb"
+    "Wheat": "250 / ton",
+    "Corn": "180 / ton",
+    "Soybeans": "550 / ton",
+    "Rice": "400 / ton",
+    "Cotton": "0.85 / lb"
 };
+
+const countries = [
+    { code: 'US', name: 'United States', currency: '$' },
+    { code: 'IN', name: 'India', currency: '₹' },
+    { code: 'GB', name: 'United Kingdom', currency: '£' },
+    { code: 'EU', name: 'European Union', currency: '€' },
+    { code: 'BR', name: 'Brazil', currency: 'R$' },
+    { code: 'CN', name: 'China', currency: '¥' },
+    { code: 'AU', name: 'Australia', currency: 'A$' },
+    { code: 'CA', name: 'Canada', currency: 'C$' },
+    { code: 'ZA', name: 'South Africa', currency: 'R' },
+];
+
 
 export default function MarketPredictionPage() {
   const [cropName, setCropName] = useState("");
+  const [countryCode, setCountryCode] = useState("US");
   const [result, setResult] = useState<PredictMarketPricesOutput | null>(null);
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
 
   const handlePrediction = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!cropName) {
+    if (!cropName || !countryCode) {
       toast({
-        title: "Crop Name Required",
-        description: "Please enter a crop name to get a prediction.",
+        title: "Information Required",
+        description: "Please enter a crop name and select a country.",
         variant: "destructive",
       });
       return;
@@ -45,7 +61,8 @@ export default function MarketPredictionPage() {
     setResult(null);
 
     try {
-      const response = await predictMarketPrices({ cropName });
+      const selectedCountry = countries.find(c => c.code === countryCode)?.name || "";
+      const response = await predictMarketPrices({ cropName, country: selectedCountry });
       setResult(response);
     } catch (error) {
       console.error("Error predicting market prices:", error);
@@ -59,7 +76,10 @@ export default function MarketPredictionPage() {
     }
   };
 
-  const currentPrice = mockCurrentPrices[cropName as keyof typeof mockCurrentPrices] || "N/A";
+  const selectedCountryInfo = countries.find(c => c.code === countryCode);
+  const currencySymbol = selectedCountryInfo?.currency || '$';
+  const currentPriceValue = mockCurrentPrices[cropName as keyof typeof mockCurrentPrices] || "N/A";
+  const currentPrice = currentPriceValue === "N/A" ? "N/A" : `${currencySymbol}${currentPriceValue}`;
 
   return (
     <div className="container mx-auto p-0">
@@ -78,17 +98,37 @@ export default function MarketPredictionPage() {
             <CardHeader>
               <CardTitle>Get Price Forecast</CardTitle>
               <CardDescription>
-                Enter a crop name to begin.
+                Enter a crop and country to begin.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handlePrediction} className="space-y-4">
-                <Input
-                  placeholder="e.g., Wheat, Corn, Soybeans"
-                  value={cropName}
-                  onChange={(e) => setCropName(e.target.value)}
-                  disabled={loading}
-                />
+                <div className="space-y-2">
+                  <Label htmlFor="crop-name">Crop Name</Label>
+                  <Input
+                    id="crop-name"
+                    placeholder="e.g., Wheat, Corn, Soybeans"
+                    value={cropName}
+                    onChange={(e) => setCropName(e.target.value)}
+                    disabled={loading}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="country">Country</Label>
+                   <Select value={countryCode} onValueChange={setCountryCode} disabled={loading}>
+                    <SelectTrigger id="country">
+                      <SelectValue placeholder="Select a country" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {countries.map((c) => (
+                        <SelectItem key={c.code} value={c.code}>
+                          {c.name} ({c.currency})
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
                 <Button type="submit" disabled={loading} className="w-full">
                   {loading ? "Forecasting..." : "Forecast Prices"}
                 </Button>
@@ -100,7 +140,7 @@ export default function MarketPredictionPage() {
         <div className="md:col-span-2">
             <Card className="h-full">
                 <CardHeader>
-                    <CardTitle>Market Analysis for {cropName || "..."}</CardTitle>
+                    <CardTitle>Market Analysis for {cropName || "..."} in {selectedCountryInfo?.name || "..."}</CardTitle>
                     <CardDescription>Comparison of current and predicted prices.</CardDescription>
                 </CardHeader>
                 <CardContent>
