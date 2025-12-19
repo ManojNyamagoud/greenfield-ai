@@ -14,6 +14,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { AlertTriangle, Leaf, Syringe, Zap } from "lucide-react";
@@ -21,6 +23,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function CropDiseasePage() {
   const [image, setImage] = useState<string | null>(null);
+  const [cropName, setCropName] = useState<string>("");
   const [result, setResult] = useState<DetectCropDiseaseOutput | null>(null);
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
@@ -35,10 +38,10 @@ export default function CropDiseasePage() {
   };
 
   const handleDetectDisease = async () => {
-    if (!image) {
+    if (!image || !cropName) {
       toast({
-        title: "No Image Selected",
-        description: "Please upload an image of a plant leaf first.",
+        title: "Missing Information",
+        description: "Please upload an image and enter the crop name.",
         variant: "destructive",
       });
       return;
@@ -48,7 +51,7 @@ export default function CropDiseasePage() {
     setResult(null);
 
     try {
-      const response = await detectCropDisease({ photoDataUri: image });
+      const response = await detectCropDisease({ photoDataUri: image, cropName });
       setResult(response);
     } catch (error) {
       console.error("Error detecting crop disease:", error);
@@ -77,13 +80,22 @@ export default function CropDiseasePage() {
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
         <Card className="overflow-hidden">
           <CardHeader>
-            <CardTitle>1. Upload Leaf Image</CardTitle>
+            <CardTitle>1. Provide Crop Details</CardTitle>
             <CardDescription>
-              For best results, use a clear image of a single leaf against a
-              plain background.
+              Enter the crop name and upload a clear leaf image.
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="crop-name">Crop Name</Label>
+              <Input 
+                id="crop-name"
+                placeholder="e.g., Tomato, Corn"
+                value={cropName}
+                onChange={(e) => setCropName(e.target.value)}
+                disabled={loading}
+              />
+            </div>
             <ImageUpload
               onImageChange={handleImageChange}
               placeholderImage={placeholder?.imageUrl}
@@ -91,7 +103,7 @@ export default function CropDiseasePage() {
             />
             <Button
               onClick={handleDetectDisease}
-              disabled={!image || loading}
+              disabled={!image || !cropName || loading}
               className="mt-4 w-full"
             >
               {loading ? "Analyzing..." : "Detect Disease"}
@@ -108,7 +120,7 @@ export default function CropDiseasePage() {
           </CardHeader>
           <CardContent>
             {loading && <AnalysisSkeleton />}
-            {!loading && result && <AnalysisResult result={result} />}
+            {!loading && result && <AnalysisResult result={result} cropName={cropName} />}
             {!loading && !result && (
               <div className="flex h-64 items-center justify-center rounded-lg border-2 border-dashed bg-muted/50">
                 <p className="text-muted-foreground">
@@ -123,7 +135,7 @@ export default function CropDiseasePage() {
   );
 }
 
-function AnalysisResult({ result }: { result: DetectCropDiseaseOutput }) {
+function AnalysisResult({ result, cropName }: { result: DetectCropDiseaseOutput, cropName: string }) {
   return (
     <div className="space-y-6">
       <div className="space-y-4 rounded-lg border bg-card p-4">
@@ -133,7 +145,7 @@ function AnalysisResult({ result }: { result: DetectCropDiseaseOutput }) {
           </div>
           <div>
             <h3 className="font-headline text-lg font-semibold">
-              Disease Name
+              Disease in {cropName}
             </h3>
             <p className="text-lg text-foreground">{result.diseaseName}</p>
           </div>
