@@ -20,11 +20,11 @@ const DetectCropDiseaseInputSchema = z.object({
     .describe(
       "A photo of a plant leaf, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
-  cropName: z.string().describe('The name of the crop (e.g., Tomato, Corn).'),
 });
 export type DetectCropDiseaseInput = z.infer<typeof DetectCropDiseaseInputSchema>;
 
 const DetectCropDiseaseOutputSchema = z.object({
+  cropName: z.string().describe('The name of the crop identified from the image.'),
   diseaseName: z.string().describe('The predicted name of the disease.'),
   severity: z.string().describe('The severity level of the disease (e.g., low, medium, high).'),
   treatmentSteps: z
@@ -41,18 +41,16 @@ const detectCropDiseasePrompt = ai.definePrompt({
   name: 'detectCropDiseasePrompt',
   input: {schema: DetectCropDiseaseInputSchema},
   output: {schema: DetectCropDiseaseOutputSchema},
-  prompt: `You are an AI assistant specialized in diagnosing plant diseases from leaf images. Analyze the provided image for the specified crop and provide the disease name, severity, and treatment steps.
+  prompt: `You are an AI assistant specialized in diagnosing plant diseases from leaf images. 
+  
+  First, identify the crop from the provided image. Then, analyze the image for any diseases.
+  
+  Provide the identified crop name, the disease name, its severity, and the treatment steps.
 
-  Crop Name: {{{cropName}}}
   Image: {{media url=photoDataUri}}
   
-  Respond concisely with the disease name, severity, and treatment steps.
-  Follow this format:
-  {
-    "diseaseName": "disease name",
-    "severity": "severity level",
-    "treatmentSteps": "treatment steps"
-  }`,
+  Respond concisely by filling out the output schema.
+ `,
 });
 
 const detectCropDiseaseFlow = ai.defineFlow(

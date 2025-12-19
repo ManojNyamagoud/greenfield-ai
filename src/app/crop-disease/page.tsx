@@ -14,16 +14,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { AlertTriangle, Leaf, Syringe, Zap } from "lucide-react";
+import { AlertTriangle, Leaf, Syringe, Zap, Trees } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function CropDiseasePage() {
   const [image, setImage] = useState<string | null>(null);
-  const [cropName, setCropName] = useState<string>("");
   const [result, setResult] = useState<DetectCropDiseaseOutput | null>(null);
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
@@ -38,10 +35,10 @@ export default function CropDiseasePage() {
   };
 
   const handleDetectDisease = async () => {
-    if (!image || !cropName) {
+    if (!image) {
       toast({
         title: "Missing Information",
-        description: "Please upload an image and enter the crop name.",
+        description: "Please upload an image.",
         variant: "destructive",
       });
       return;
@@ -51,7 +48,7 @@ export default function CropDiseasePage() {
     setResult(null);
 
     try {
-      const response = await detectCropDisease({ photoDataUri: image, cropName });
+      const response = await detectCropDisease({ photoDataUri: image });
       setResult(response);
     } catch (error) {
       console.error("Error detecting crop disease:", error);
@@ -80,22 +77,12 @@ export default function CropDiseasePage() {
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
         <Card className="overflow-hidden">
           <CardHeader>
-            <CardTitle>1. Provide Crop Details</CardTitle>
+            <CardTitle>1. Upload Leaf Image</CardTitle>
             <CardDescription>
-              Enter the crop name and upload a clear leaf image.
+              Upload a clear image of a plant leaf for analysis. The AI will identify the crop and disease.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="crop-name">Crop Name</Label>
-              <Input 
-                id="crop-name"
-                placeholder="e.g., Tomato, Corn"
-                value={cropName}
-                onChange={(e) => setCropName(e.target.value)}
-                disabled={loading}
-              />
-            </div>
             <ImageUpload
               onImageChange={handleImageChange}
               placeholderImage={placeholder?.imageUrl}
@@ -103,7 +90,7 @@ export default function CropDiseasePage() {
             />
             <Button
               onClick={handleDetectDisease}
-              disabled={!image || !cropName || loading}
+              disabled={!image || loading}
               className="mt-4 w-full"
             >
               {loading ? "Analyzing..." : "Detect Disease"}
@@ -120,7 +107,7 @@ export default function CropDiseasePage() {
           </CardHeader>
           <CardContent>
             {loading && <AnalysisSkeleton />}
-            {!loading && result && <AnalysisResult result={result} cropName={cropName} />}
+            {!loading && result && <AnalysisResult result={result} />}
             {!loading && !result && (
               <div className="flex h-64 items-center justify-center rounded-lg border-2 border-dashed bg-muted/50">
                 <p className="text-muted-foreground">
@@ -135,9 +122,22 @@ export default function CropDiseasePage() {
   );
 }
 
-function AnalysisResult({ result, cropName }: { result: DetectCropDiseaseOutput, cropName: string }) {
+function AnalysisResult({ result }: { result: DetectCropDiseaseOutput }) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
+       <div className="space-y-4 rounded-lg border bg-card p-4">
+        <div className="flex items-start gap-4">
+          <div className="rounded-full bg-primary/10 p-2 text-primary">
+            <Trees className="h-6 w-6" />
+          </div>
+          <div>
+            <h3 className="font-headline text-lg font-semibold">
+              Identified Crop
+            </h3>
+            <p className="text-lg text-foreground">{result.cropName}</p>
+          </div>
+        </div>
+      </div>
       <div className="space-y-4 rounded-lg border bg-card p-4">
         <div className="flex items-start gap-4">
           <div className="rounded-full bg-primary/10 p-2 text-primary">
@@ -145,7 +145,7 @@ function AnalysisResult({ result, cropName }: { result: DetectCropDiseaseOutput,
           </div>
           <div>
             <h3 className="font-headline text-lg font-semibold">
-              Disease in {cropName}
+              Disease Detected
             </h3>
             <p className="text-lg text-foreground">{result.diseaseName}</p>
           </div>
@@ -184,9 +184,10 @@ function AnalysisResult({ result, cropName }: { result: DetectCropDiseaseOutput,
 function AnalysisSkeleton() {
   return (
     <div className="space-y-4">
-      <Skeleton className="h-24 w-full" />
-      <Skeleton className="h-24 w-full" />
-      <Skeleton className="h-32 w-full" />
+      <Skeleton className="h-20 w-full" />
+      <Skeleton className="h-20 w-full" />
+      <Skeleton className="h-20 w-full" />
+      <Skeleton className="h-28 w-full" />
     </div>
   );
 }
