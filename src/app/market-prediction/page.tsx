@@ -19,11 +19,11 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const mockCurrentPrices: Record<string, string> = {
-    "Wheat": "250 / ton",
-    "Corn": "180 / ton",
-    "Soybeans": "550 / ton",
-    "Rice": "400 / ton",
-    "Cotton": "0.85 / lb"
+    "wheat": "250 / ton",
+    "corn": "180 / ton",
+    "soybeans": "550 / ton",
+    "rice": "400 / ton",
+    "cotton": "0.85 / lb"
 };
 
 const countries = [
@@ -78,7 +78,7 @@ export default function MarketPredictionPage() {
 
   const selectedCountryInfo = countries.find(c => c.code === countryCode);
   const currencySymbol = selectedCountryInfo?.currency || '$';
-  const currentPriceValue = mockCurrentPrices[cropName as keyof typeof mockCurrentPrices] || "N/A";
+  const currentPriceValue = mockCurrentPrices[cropName.toLowerCase() as keyof typeof mockCurrentPrices] || "N/A";
   const currentPrice = currentPriceValue === "N/A" ? "N/A" : `${currencySymbol}${currentPriceValue}`;
 
   return (
