@@ -10,12 +10,30 @@ import { Mic, MicOff, Bot, User, Volume2, Languages } from 'lucide-react';
 
 // Language configuration
 const languages = [
-  { code: 'en-US', name: 'English (US)' },
-  { code: 'hi-IN', name: 'Hindi' },
-  { code: 'kn-IN', name: 'Kannada' },
-  { code: 'te-IN', name: 'Telugu' },
-  { code: 'mr-IN', name: 'Marathi' },
-  { code: 'ta-IN', name: 'Tamil' },
+    { code: 'en-US', name: 'English (US)' },
+    { code: 'en-IN', name: 'English (India)' },
+    { code: 'hi-IN', name: 'Hindi' },
+    { code: 'es-ES', name: 'Spanish' },
+    { code: 'fr-FR', name: 'French' },
+    { code: 'de-DE', name: 'German' },
+    { code: 'ja-JP', name: 'Japanese' },
+    { code: 'pt-BR', name: 'Portuguese (Brazil)' },
+    { code: 'ru-RU', name: 'Russian' },
+    { code: 'ar-SA', name: 'Arabic' },
+    { code: 'bn-IN', name: 'Bengali' },
+    { code: 'gu-IN', name: 'Gujarati' },
+    { code: 'id-ID', name: 'Indonesian' },
+    { code: 'it-IT', name: 'Italian' },
+    { code: 'kn-IN', name: 'Kannada' },
+    { code: 'ko-KR', name: 'Korean' },
+    { code: 'mr-IN', name: 'Marathi' },
+    { code: 'pa-IN', name: 'Punjabi' },
+    { code: 'ta-IN', name: 'Tamil' },
+    { code: 'te-IN', name: 'Telugu' },
+    { code: 'tr-TR', name: 'Turkish' },
+    { code: 'ur-PK', name: 'Urdu' },
+    { code: 'vi-VN', name: 'Vietnamese' },
+    { code: 'cmn-Hans-CN', name: 'Chinese (Mandarin)' },
 ];
 
 export default function VoiceAssistantPage() {
