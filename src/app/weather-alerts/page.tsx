@@ -8,7 +8,7 @@ import { AlertTriangle, CloudRain, Sun, Wind, Snowflake } from "lucide-react";
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Weather Alerts | AgriVision AI',
+  title: 'Weather Alerts | GreenField AI',
 };
 
 

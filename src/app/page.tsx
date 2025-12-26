@@ -14,7 +14,7 @@ import {
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Dashboard | AgriVision AI',
+  title: 'Dashboard | GreenField AI',
 };
 
 const features = [
@@ -73,7 +73,7 @@ export default function DashboardPage() {
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="font-headline text-3xl font-bold tracking-tight">
-          AgriVision AI Dashboard
+          GreenField AI Dashboard
         </h1>
         <p className="text-muted-foreground">
           Your all-in-one smart farming assistant.

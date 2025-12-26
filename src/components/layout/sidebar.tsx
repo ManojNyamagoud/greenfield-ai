@@ -58,7 +58,7 @@ export default function AppSidebar() {
         <Link href="/" className="flex items-center gap-2">
           <Tractor className="h-8 w-8 text-primary" />
           <span className="font-headline text-xl font-bold group-data-[collapsible=icon]:hidden">
-            AgriVision
+            GreenField
           </span>
         </Link>
       </SidebarHeader>
